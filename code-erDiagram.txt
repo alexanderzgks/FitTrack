@@ -1,0 +1,87 @@
+erDiagram
+  PERSON ||--o| CLIENT : "is"
+  PERSON ||--o| TRAINER : "is"
+  TRAINER ||--|{ TRAINER_SPECIALITY : "has"
+  TRAINER ||--o{ WORKOUT_PLAN : "creates"
+  TRAINER ||--o{ AVAILABILITY_SLOT : "offers"
+  WORKOUT_PLAN |o--o{ AVAILABILITY_SLOT : "used in"
+  AVAILABILITY_SLOT ||--o{ BOOKING : "reserved by"
+  CLIENT ||--o{ BOOKING : "makes"
+  CLIENT ||--o{ GOAL : "sets"
+  CLIENT ||--o{ PROGRESS_ENTRY : "records"
+  PERSON {
+    Long person_id PK
+    String first_name
+    String last_name
+    String email_address UK
+    String mobile_phone_number UK
+    PersonType type
+    LocalDate date_of_birth
+    String password_hash
+    Boolean is_active
+    Instant created_at
+  }
+  CLIENT {
+    Long person_id PK, FK
+    Double height
+    FitnessLevel fitness_level
+    String injuries
+  }
+  TRAINER {
+    Long person_id PK, FK
+    String bio
+    String city
+    Integer years_experience
+  }
+  TRAINER_SPECIALITY {
+    Long trainer_id PK, FK
+    Speciality speciality PK
+  }
+  WORKOUT_PLAN {
+    Long workout_plan_id PK
+    Long trainer_id FK
+    String title
+    String description
+    String trainer_notes
+    StatusPlan status
+  }
+  AVAILABILITY_SLOT {
+    Long availability_slot_id PK
+    Long trainer_id FK
+    Long workout_plan_id FK
+    LocalDateTime start_time
+    LocalDateTime end_time
+    String location
+    SessionType session_type
+    Integer capacity
+    StatusAvailability status
+    Integer version
+  }
+  BOOKING {
+    Long booking_id PK
+    Long slot_id FK
+    Long client_id FK
+    StatusBooking status
+    String trainer_notes
+    String idempotency_key UK
+    Instant created_at
+    Instant expires_at
+    Instant cancelled_at
+  }
+  GOAL {
+    Long goal_id PK
+    Long client_id FK
+    String title
+    String description
+    LocalDate target_date
+    StatusGoal status
+  }
+  PROGRESS_ENTRY {
+    Long progress_entry_id PK
+    Long client_id FK
+    LocalDate date
+    Double weight
+    Double body_fat
+    String notes
+    String injuries_notes
+  }
