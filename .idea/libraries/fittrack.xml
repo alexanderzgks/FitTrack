@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="fittrack">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/fittrack.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
