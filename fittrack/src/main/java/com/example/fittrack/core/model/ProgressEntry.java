@@ -34,7 +34,7 @@ public class ProgressEntry {
     private Double weight;
 
     @PositiveOrZero
-    @DecimalMax("100.0")
+    @DecimalMax("200.0")
     @Column(name = "body_fat")
     private Double bodyFat;
 

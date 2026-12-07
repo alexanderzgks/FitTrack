@@ -20,7 +20,7 @@ import java.time.LocalDate;
                 @UniqueConstraint(name = "uk_person_mobile_phone_number", columnNames = "mobile_phone_number")
         }
 )
-@SQLDelete(sql = "UPDATE users SET is_active = false WHERE id = ?")
+@SQLDelete(sql = "UPDATE person SET is_active = false WHERE person_id = ?")
 @SQLRestriction("is_active = true") // SELECT * FROM client WHERE is_active = true κάθε φορά που η hibernate κάνει find προσθέτει και το where is_active = true
 public class Person {
 
