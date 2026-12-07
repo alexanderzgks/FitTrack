@@ -6,6 +6,8 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLRestriction;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -18,6 +20,8 @@ import java.time.LocalDate;
                 @UniqueConstraint(name = "uk_person_mobile_phone_number", columnNames = "mobile_phone_number")
         }
 )
+@SQLDelete(sql = "UPDATE users SET is_active = false WHERE id = ?")
+@SQLRestriction("is_active = true") // SELECT * FROM client WHERE is_active = true κάθε φορά που η hibernate κάνει find προσθέτει και το where is_active = true
 public class Person {
 
     @Id
@@ -51,13 +55,13 @@ public class Person {
     private String mobilePhoneNumber;
 
     @NotNull
-    @Column(name = "date_of_birth", nullable = false)
-    private LocalDate dateOfBirth;
-
-    @NotNull
     @Enumerated(EnumType.STRING)
     @Column(name = "person_type", nullable = false)
     private PersonType type;
+
+    @NotNull
+    @Column(name = "date_of_birth", nullable = false)
+    private LocalDate dateOfBirth;
 
     @NotNull
     @NotBlank
@@ -65,12 +69,18 @@ public class Person {
     @Column(name = "password_hash", nullable = false, length = 255)
     private String passwordHash;
 
+    // Soft delete - αν θέλω ένας χρήστης να απενεργοποιήση τον λογαριασμό του αντί να τον διαγράψω όλα τα δεδομένα
+    // απλά βάζω μια Boolean τιμή οπότε να είναι false δεν τον κοιτάζω κάν στις αναζητήσεις των user
+    @NotNull
+    @Column(name = "is_active", nullable = false)
+    private Boolean isActive;
+
     @NotNull
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
     // =============== Lifecycle ===============
-    @PrePersist
+    @PrePersist // Τρέξε αυτή την μέθοδο πριν κάνεις insert
     protected void onCreate() {
         if (createdAt == null) {
             createdAt = Instant.now();
@@ -95,6 +105,7 @@ public class Person {
         this.dateOfBirth = dateOfBirth;
         this.type = type;
         this.passwordHash = passwordHash;
+        this.isActive = true;
     }
 
     // =============== Getters & Setters ===============
@@ -162,6 +173,10 @@ public class Person {
         this.passwordHash = passwordHash;
     }
 
+    public Boolean getIsActive(){ return this.isActive; }
+
+    public void setIsActive(Boolean isActive){ this.isActive = isActive; }
+
     public Instant getCreatedAt() {
         return createdAt;
     }
@@ -181,6 +196,7 @@ public class Person {
                 ", mobilePhoneNumber='" + mobilePhoneNumber + '\'' +
                 ", dateOfBirth=" + dateOfBirth +
                 ", type=" + type +
+                ", isActive= " + isActive +
                 ", createdAt=" + createdAt +
                 '}';
     }

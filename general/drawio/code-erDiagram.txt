@@ -25,7 +25,6 @@ erDiagram
     Long person_id PK, FK
     Double height
     FitnessLevel fitness_level
-    String injuries
   }
   TRAINER {
     Long person_id PK, FK
@@ -83,5 +82,4 @@ erDiagram
     Double weight
     Double body_fat
     String notes
-    String injuries_notes
   }

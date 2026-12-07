@@ -1,48 +1,49 @@
 package com.example.fittrack.core.model;
 
-import com.example.fittrack.core.model.Goal;
-import com.example.fittrack.core.model.Person;
 import com.example.fittrack.core.model.enums.FitnessLevel;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(
-        name = "client",
-        uniqueConstraints = {
-                // Ένα Person δεν μπορεί να έχει δύο Client εγγραφές
-                @UniqueConstraint(name = "uk_client_person_id", columnNames = "person_id")
-        }
-)
+@Table(name = "client")
+// Το client_id είναι ταυτόχρονα PK και FK προς person (@MapsId), οπότε είναι ήδη μοναδικό ανά Person
 public class Client {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    @Column(name = "client_id")
     private Long clientId;
 
     // FK προς Person - μοναδικό (1-1)
+    @MapsId // το id μου είναι το ίδιο με το ID του person
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(
-            name = "person_id",
+            name = "client_id",
             nullable = false,
-            foreignKey = @ForeignKey(name = "fk_person_id")
+            /* CONSTRAINT fk_client_person
+            *  FOREIGN KEY (client_id) REFERENCES person(person_id)
+            *  φτιάξε έναν κανόνα με όνομα fk_client_person, που λέει ότι κάθε τιμή του client_id πρέπει να υπάρχει στο person.person_id
+            * */
+            foreignKey = @ForeignKey(name = "fk_client_person")
     )
     private Person person;
 
-
+    @NotNull
     @Column(name = "height")
     private Double height;
 
+    @NotNull
     @Enumerated(EnumType.STRING)
     @Column(name = "fitness_level")
     private FitnessLevel fitnessLevel;
 
-
     @OneToMany(mappedBy = "client", fetch = FetchType.LAZY)
     private List<Goal> goals = new ArrayList<>();
+
+    @OneToMany(mappedBy = "client", fetch = FetchType.LAZY)
+    private List<ProgressEntry> progressEntries = new ArrayList<>();
 
     // =============== Constructors ===============
     public Client() {
@@ -86,6 +87,10 @@ public class Client {
     public void setFitnessLevel(FitnessLevel fitnessLevel) {
         this.fitnessLevel = fitnessLevel;
     }
+
+    public List<ProgressEntry> getProgressEntries(){ return this.progressEntries = progressEntries; }
+
+    public void setProgressEntries(List<ProgressEntry> progressEntries){ this.progressEntries = progressEntries; }
 
     public List<Goal> getGoals() {
         return goals;

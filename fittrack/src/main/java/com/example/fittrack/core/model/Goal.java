@@ -1,8 +1,12 @@
 package com.example.fittrack.core.model;
 
+import com.example.fittrack.core.model.enums.GoalStatus;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.Instant;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "goal")
@@ -22,12 +26,24 @@ public class Goal {
     )
     private Client client;
 
+    @NotNull
+    @NotBlank
     @Column(name = "title", nullable = false)
     private String title;
 
     @Column(name = "description", length = 1000)
     private String description;
 
+    @NotNull
+    @Column(name = "target_date")
+    private LocalDate targetDate;
+
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status")
+    private GoalStatus status;
+
+    @NotNull
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -43,10 +59,11 @@ public class Goal {
     public Goal() {
     }
 
-    public Goal(Client client, String title, String description) {
+    public Goal(Client client, String title, String description, GoalStatus status) {
         this.client = client;
         this.title = title;
         this.description = description;
+        this.status = status;
     }
 
     // =============== Getters & Setters ===============
@@ -82,6 +99,13 @@ public class Goal {
         this.description = description;
     }
 
+    public LocalDate getTargetDate() { return targetDate; }
+    public void setTargetDate(LocalDate targetDate) { this.targetDate = targetDate; }
+
+    public GoalStatus getStatus(){ return this.status; }
+
+    public void setStatus(GoalStatus status){ this.status = status; }
+
     public Instant getCreatedAt() {
         return createdAt;
     }
@@ -97,6 +121,7 @@ public class Goal {
                 "goalId=" + goalId +
                 ", title='" + title + '\'' +
                 ", description='" + description + '\'' +
+                ", status= " + status + '\'' +
                 ", createdAt=" + createdAt +
                 '}';
     }
