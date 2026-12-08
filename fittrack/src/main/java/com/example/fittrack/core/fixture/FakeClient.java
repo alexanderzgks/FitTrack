@@ -28,7 +28,7 @@ public class FakeClient {
         List<Client> clients = new ArrayList<>();
         for(Person p1 : person){
             // Client μόνο για USER (όχι TRAINER / ADMIN)
-            if (p1.getType() != PersonType.USER) {
+            if (p1.getType() != PersonType.CLIENT) {
                 continue;
             }
             // Αν υπάρχει ήδη client για αυτό το person, μην τον ξαναφτιάξεις (uk_client_person_id)

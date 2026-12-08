@@ -1,7 +1,7 @@
 package com.example.fittrack.core.model.enums;
 
 public enum PersonType {
-    USER,
+    CLIENT,
     TRAINER,
     ADMIN
 }

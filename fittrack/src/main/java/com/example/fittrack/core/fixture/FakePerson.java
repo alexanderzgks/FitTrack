@@ -53,7 +53,7 @@ public final class FakePerson {
             person.setDateOfBirth(fakeValuesGenerator.date().birthday(18, 65)
                     .toInstant().atZone(ZoneId.systemDefault()).toLocalDate());
             if (i < usersToCreate) {
-                person.setType(PersonType.USER);
+                person.setType(PersonType.CLIENT);
             } else {
                 person.setType(PersonType.TRAINER);
             }

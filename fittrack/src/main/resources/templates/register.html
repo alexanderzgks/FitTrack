@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign up · FitTrack</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/register.css}">
+    <script th:src="@{/js/register.js}" defer></script>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+    <a class="brand" th:href="@{/}">
+        <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M3 10v4M6.5 7.5v9M10 12h4M17.5 7.5v9M21 10v4M10 9v6M14 9v6"/>
+            </svg>
+        </span>
+        <span class="brand-name">FitTrack</span>
+    </a>
+
+    <nav class="topnav">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/training}">Training</a>
+    </nav>
+
+    <div class="topbar-actions">
+        <a class="btn btn-outline" th:href="@{/login}">Log in</a>
+        <a class="btn btn-primary" th:href="@{/register}">Sign up</a>
+    </div>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main class="page">
+    <section class="card">
+
+        <div class="card-head">
+            <span class="badge">Step 1 of 2</span>
+            <h1>Create your <span class="accent">account</span></h1>
+            <p class="subtitle">Tell us a few things about you and how you'll use FitTrack.</p>
+        </div>
+
+        <!-- Stepper -->
+        <div class="stepper" aria-label="Registration progress">
+            <div class="step is-active" aria-current="step">
+                <span class="step-num">1</span>
+                <span class="step-label">Personal info</span>
+            </div>
+            <div class="step-line" aria-hidden="true"></div>
+            <div class="step">
+                <span class="step-num">2</span>
+                <span class="step-label">Profile details</span>
+            </div>
+        </div>
+
+        <form id="register-form" class="form" method="post"
+              th:action="@{/register}" th:object="${personRegistrationRequest}">
+
+            <!-- Error from the service (e.g. "Email Address already registered") -->
+            <div class="alert" role="alert" th:if="${errorMessage != null}" th:text="${errorMessage}"></div>
+
+            <h2 class="section-title">Personal information</h2>
+
+            <div class="grid">
+                <!-- First name -->
+                <div class="field">
+                    <label for="firstName">First name</label>
+                    <input type="text" id="firstName" th:field="*{firstName}" th:errorclass="is-invalid"
+                           maxlength="100" autocomplete="given-name" required>
+                    <p class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></p>
+                </div>
+
+                <!-- Last name -->
+                <div class="field">
+                    <label for="lastName">Last name</label>
+                    <input type="text" id="lastName" th:field="*{lastName}" th:errorclass="is-invalid"
+                           maxlength="100" autocomplete="family-name" required>
+                    <p class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></p>
+                </div>
+
+                <!-- Email -->
+                <div class="field">
+                    <label for="emailAddress">Email address</label>
+                    <input type="email" id="emailAddress" th:field="*{emailAddress}" th:errorclass="is-invalid"
+                           maxlength="100" autocomplete="email" placeholder="you@example.com" required>
+                    <p class="field-error" th:if="${#fields.hasErrors('emailAddress')}" th:errors="*{emailAddress}"></p>
+                </div>
+
+                <!-- Mobile phone -->
+                <div class="field">
+                    <label for="mobilePhoneNumber">Mobile phone</label>
+                    <div class="input-group"
+                         th:classappend="${#fields.hasErrors('mobilePhoneNumber')} ? 'is-invalid'">
+                        <span class="input-prefix">
+                            <span class="flag-gr" aria-hidden="true"></span>+30
+                        </span>
+                        <input type="tel" id="mobilePhoneNumber" th:field="*{mobilePhoneNumber}"
+                               maxlength="20" autocomplete="tel-national" placeholder="69 1234 5678" required>
+                    </div>
+                    <p class="field-error" th:if="${#fields.hasErrors('mobilePhoneNumber')}" th:errors="*{mobilePhoneNumber}"></p>
+                </div>
+
+                <!-- Date of birth -->
+                <div class="field">
+                    <label for="dateOfBirth">Date of birth</label>
+                    <input type="date" id="dateOfBirth" th:field="*{dateOfBirth}" th:errorclass="is-invalid"
+                           autocomplete="bday" required>
+                    <p class="field-error" th:if="${#fields.hasErrors('dateOfBirth')}" th:errors="*{dateOfBirth}"></p>
+                </div>
+                <div class="field field-spacer" aria-hidden="true"></div>
+
+                <!-- Password -->
+                <div class="field">
+                    <label for="rawPassword">Password</label>
+                    <div class="input-icon">
+                        <input type="password" id="rawPassword" th:field="*{rawPassword}" th:errorclass="is-invalid"
+                               minlength="8" maxlength="72" pattern=".*\d.*"
+                               autocomplete="new-password" required>
+                        <button type="button" class="icon-btn" data-toggle-password="rawPassword" aria-label="Show password">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="hint" th:unless="${#fields.hasErrors('rawPassword')}">At least 8 characters, one number.</p>
+                    <p class="field-error" th:if="${#fields.hasErrors('rawPassword')}" th:errors="*{rawPassword}"></p>
+                </div>
+
+                <!-- Confirm password -->
+                <div class="field">
+                    <label for="confirmPassword">Confirm password</label>
+                    <input type="password" id="confirmPassword" th:field="*{confirmPassword}" th:errorclass="is-invalid"
+                           maxlength="72" autocomplete="new-password" placeholder="Repeat password" required>
+                    <p class="field-error" id="confirm-error" th:text="${#fields.hasErrors('confirmPassword')} ? ${#fields.errors('confirmPassword')[0]} : ''"></p>
+                </div>
+            </div>
+
+            <!-- Role -->
+            <fieldset class="roles">
+                <legend class="section-title">I want to join as</legend>
+
+                <div class="role-grid">
+                    <label class="role-card">
+                        <input type="radio" th:field="*{type}" value="CLIENT" required>
+                        <span class="role-radio" aria-hidden="true"></span>
+                        <span class="role-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                <circle cx="12" cy="8" r="3.5"/>
+                                <path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/>
+                            </svg>
+                        </span>
+                        <span class="role-title">Client</span>
+                        <span class="role-desc">Find a trainer, book sessions and track your goals and progress.</span>
+                    </label>
+
+                    <label class="role-card">
+                        <input type="radio" th:field="*{type}" value="TRAINER">
+                        <span class="role-radio" aria-hidden="true"></span>
+                        <span class="role-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <path d="M4 9v6M7.5 6.5v11M16.5 6.5v11M20 9v6M7.5 12h9"/>
+                            </svg>
+                        </span>
+                        <span class="role-title">Trainer</span>
+                        <span class="role-desc">Offer availability slots, create workout plans and manage bookings.</span>
+                    </label>
+                </div>
+                <p class="field-error" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></p>
+            </fieldset>
+
+            <!-- Terms -->
+            <div class="field">
+                <label class="checkbox">
+                    <input type="checkbox" th:field="*{acceptTerms}" required>
+                    <span class="checkmark" aria-hidden="true"></span>
+                    <span>I agree to the <a th:href="@{/terms}">Terms</a> and <a th:href="@{/privacy}">Privacy Policy</a></span>
+                </label>
+                <p class="field-error" th:if="${#fields.hasErrors('acceptTerms')}" th:errors="*{acceptTerms}"></p>
+            </div>
+
+            <!-- Footer -->
+            <div class="form-footer">
+                <p class="muted">Already have an account? <a class="link-strong" th:href="@{/login}">Log in</a></p>
+                <button type="submit" class="btn btn-primary btn-lg">
+                    Continue <span aria-hidden="true">→</span>
+                </button>
+            </div>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>
