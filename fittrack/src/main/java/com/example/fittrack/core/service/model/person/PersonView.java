@@ -1,4 +1,4 @@
-package com.example.fittrack.core.service.model;
+package com.example.fittrack.core.service.model.person;
 
 import com.example.fittrack.core.model.enums.PersonType;
 

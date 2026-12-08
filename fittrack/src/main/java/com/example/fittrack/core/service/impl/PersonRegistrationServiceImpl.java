@@ -8,8 +8,8 @@ import com.example.fittrack.core.model.enums.PersonType;
 import com.example.fittrack.core.repository.PersonRepository;
 import com.example.fittrack.core.service.PersonRegistrationService;
 import com.example.fittrack.core.service.mapper.PersonMapper;
-import com.example.fittrack.core.service.model.PersonRegistrationRequest;
-import com.example.fittrack.core.service.model.PersonRegistrationResult;
+import com.example.fittrack.core.service.model.person.PersonRegistrationRequest;
+import com.example.fittrack.core.service.model.person.PersonRegistrationResult;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

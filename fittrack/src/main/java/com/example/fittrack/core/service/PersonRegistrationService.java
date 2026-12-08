@@ -1,7 +1,7 @@
 package com.example.fittrack.core.service;
 
-import com.example.fittrack.core.service.model.PersonRegistrationRequest;
-import com.example.fittrack.core.service.model.PersonRegistrationResult;
+import com.example.fittrack.core.service.model.person.PersonRegistrationRequest;
+import com.example.fittrack.core.service.model.person.PersonRegistrationResult;
 
 public interface PersonRegistrationService {
 

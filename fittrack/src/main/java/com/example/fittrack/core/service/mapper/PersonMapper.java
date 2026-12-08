@@ -1,7 +1,7 @@
 package com.example.fittrack.core.service.mapper;
 
 import com.example.fittrack.core.model.Person;
-import com.example.fittrack.core.service.model.PersonView;
+import com.example.fittrack.core.service.model.person.PersonView;
 import org.springframework.stereotype.Component;
 
 @Component

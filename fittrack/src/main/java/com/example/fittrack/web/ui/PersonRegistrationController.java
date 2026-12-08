@@ -2,8 +2,9 @@ package com.example.fittrack.web.ui;
 
 import com.example.fittrack.core.model.enums.PersonType;
 import com.example.fittrack.core.service.PersonRegistrationService;
-import com.example.fittrack.core.service.model.PersonRegistrationRequest;
-import com.example.fittrack.core.service.model.PersonRegistrationResult;
+import com.example.fittrack.core.service.model.person.PersonRegistrationRequest;
+import com.example.fittrack.core.service.model.person.PersonRegistrationResult;
+import com.example.fittrack.core.service.model.person.PersonView;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class PersonRegistrationController {
 
     public static final String PENDING_PERSON_ID = "pendingPersonId";
+    public static final String PENDING_PERSON_NAME = "pendingPersonName";
 
     private final PersonRegistrationService personRegistrationService;
 
@@ -51,15 +53,20 @@ public class PersonRegistrationController {
             final Model model
     ) {
         if (AuthUtils.isAuthenticated(authentication)) {
-            return "redirect:/profile";
+            return "redirect:/home";
         }
         if (bindingResult.hasErrors()) {
             return "register";
         }
         final PersonRegistrationResult result = this.personRegistrationService.register(personRegistrationRequest);
         if (result.created()) {
-            session.setAttribute(PENDING_PERSON_ID, result.personView().personId());
-            return "redirect:/register/profile"; // step 2: profile details
+            final PersonView person = result.personView();
+            session.setAttribute(PENDING_PERSON_ID, person.personId());
+            session.setAttribute(PENDING_PERSON_NAME, person.firstName() + " " + person.lastName());
+            // step 2: profile details, different form per role
+            return person.type() == PersonType.TRAINER
+                    ? "redirect:/register/trainer"
+                    : "redirect:/register/client";
         }
         model.addAttribute("errorMessage", result.reason());
         return "register";

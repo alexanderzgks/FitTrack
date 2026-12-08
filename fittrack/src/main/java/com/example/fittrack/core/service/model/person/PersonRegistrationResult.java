@@ -1,4 +1,4 @@
-package com.example.fittrack.core.service.model;
+package com.example.fittrack.core.service.model.person;
 
 public record PersonRegistrationResult(
         boolean created,
