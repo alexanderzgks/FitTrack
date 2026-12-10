@@ -302,8 +302,8 @@ input.is-invalid,
     display: grid; place-items: center;
     transition: background .15s, border-color .15s;
 }
-.checkbox input:checked + .checkmark { background: var(--orange); border-color: var(--orange); }
-.checkbox input:checked + .checkmark::after {
+.checkbox input:checked ~ .checkmark { background: var(--orange); border-color: var(--orange); }
+.checkbox input:checked ~ .checkmark::after {
     content: "";
     width: 5px; height: 10px;
     margin-top: -2px;
@@ -311,8 +311,8 @@ input.is-invalid,
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
 }
-.checkbox input:focus-visible + .checkmark { box-shadow: 0 0 0 4px rgba(235, 90, 43, .2); }
-.was-validated .checkbox input:invalid + .checkmark { border-color: var(--danger); }
+.checkbox input:focus-visible ~ .checkmark { box-shadow: 0 0 0 4px rgba(235, 90, 43, .2); }
+.was-validated .checkbox input:invalid ~ .checkmark { border-color: var(--danger); }
 
 /* ================= Footer ================= */
 .form-footer {

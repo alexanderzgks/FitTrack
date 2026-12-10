@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profile · FitTrack</title>
+    <link rel="stylesheet" th:href="@{/css/register.css}">
+</head>
+<body>
+<main class="page">
+    <section class="card card-head">
+        <h1>Your <span class="accent">profile</span></h1>
+        <p>Logged in as <strong th:text="${#authentication.name}"></strong></p>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn btn-outline">Log out</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

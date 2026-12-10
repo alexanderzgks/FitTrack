@@ -60,6 +60,9 @@ public class PersonRegistrationServiceImpl implements PersonRegistrationService 
         // --------------------------------------------------
 
         final PersonType type = request.type();
+        if (type != PersonType.CLIENT && type != PersonType.TRAINER) {
+            return PersonRegistrationResult.fail("Please choose Client or Trainer");
+        }
         final String firstName = request.firstName().strip();
         final String lastName = request.lastName().strip();
         final String emailAddress = request.emailAddress().strip().toLowerCase();

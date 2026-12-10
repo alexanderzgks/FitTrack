@@ -53,7 +53,7 @@ public class PersonRegistrationController {
             final Model model
     ) {
         if (AuthUtils.isAuthenticated(authentication)) {
-            return "redirect:/home";
+            return "redirect:/profile";
         }
         if (bindingResult.hasErrors()) {
             return "register";

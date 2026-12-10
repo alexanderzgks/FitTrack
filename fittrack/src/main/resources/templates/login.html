@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in · FitTrack</title>
+    <link rel="stylesheet" th:href="@{/css/register.css}">
+    <style>
+        .topbar { display: flex; justify-content: space-between; }
+        .card { max-width: 460px; }
+        form { display: grid; gap: 1.25rem; margin-top: 2rem; }
+    </style>
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <span th:replace="~{register :: .brand-logo}"></span>
+        <span class="brand-name">FitTrack</span>
+    </div>
+    <a class="btn btn-primary" th:href="@{/register}">Sign up</a>
+</header>
+<main class="page">
+    <section class="card">
+        <div class="card-head">
+            <span class="badge">Welcome back</span>
+            <h1>Log in to <span class="accent">FitTrack</span></h1>
+            <p class="subtitle">Use the email address you registered with.</p>
+        </div>
+        <form th:action="@{/login}" method="post">
+            <p class="alert" role="alert" th:if="${error}" th:text="${error}"></p>
+            <p class="muted" role="status" th:if="${message}" th:text="${message}"></p>
+            <div class="field">
+                <label for="username">Email address</label>
+                <input id="username" name="username" type="email" autocomplete="username" required autofocus>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Log in</button>
+            <p class="card-head muted">Don't have an account? <a class="link-strong" th:href="@{/register}">Sign up</a></p>
+        </form>
+    </section>
+</main>
+</body>
+</html>
