@@ -6,6 +6,7 @@ import com.example.fittrack.core.repository.PersonRepository;
 import com.github.javafaker.Faker;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
@@ -21,9 +22,11 @@ public final class FakePerson {
     private final static Logger LOGGER = LoggerFactory.getLogger(FakePerson.class);
 
     private final PersonRepository personRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public FakePerson(final PersonRepository personRepository) {
+    public FakePerson(final PersonRepository personRepository, final PasswordEncoder passwordEncoder) {
         this.personRepository = personRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public List<Person> run() {
@@ -57,7 +60,7 @@ public final class FakePerson {
             } else {
                 person.setType(PersonType.TRAINER);
             }
-            person.setPasswordHash("FAKE_PASSWORD");
+            person.setPasswordHash(passwordEncoder.encode("FAKE_PASSWORD"));
             person.setIsActive(true);
             this.personRepository.save(person);
             personList.add(person);
@@ -72,7 +75,7 @@ public final class FakePerson {
             person.setMobilePhoneNumber(fakeValuesGenerator.phoneNumber().cellPhone());
             person.setDateOfBirth(LocalDate.of(1990, 1, 1));
             person.setType(PersonType.ADMIN);
-            person.setPasswordHash("ADMIN_PASSWORD");
+            person.setPasswordHash(passwordEncoder.encode("ADMIN_PASSWORD"));
             person.setIsActive(true);
             this.personRepository.save(person);
             personList.add(person);
