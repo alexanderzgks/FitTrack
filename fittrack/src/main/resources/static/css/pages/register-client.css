@@ -1,0 +1,76 @@
+/* Sign up, step 2 for clients (register-client.html). Generic rules are scoped with .page-client */
+
+.page-client .form { margin-top: 2.25rem; }
+.page-client .field + .field, .page-client .field + .levels, .goal-panel .grid { margin-top: 1.25rem; }
+
+/* ================= Fitness level cards ================= */
+.levels { margin: 0; padding: 0; border: 0; min-width: 0; }
+.levels legend { margin-bottom: .4rem; padding: 0; font-size: .875rem; font-weight: 500; }
+.level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+
+.level-card {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: .2rem;
+    padding: 1.1rem .75rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.level-card:hover { border-color: #F0B39E; }
+.level-card input { position: absolute; opacity: 0; pointer-events: none; }
+.level-card:focus-within { box-shadow: 0 0 0 4px rgba(235, 90, 43, .15); }
+.levels.is-invalid .level-card { border-color: var(--danger); }
+
+.level-title { font-weight: 700; font-size: 1.05rem; }
+.level-desc { color: var(--muted); font-size: .82rem; }
+
+/* Signal bars: 1 / 2 / 3 filled depending on the level */
+.level-bars { display: flex; align-items: flex-end; gap: 3px; height: 18px; margin-bottom: .45rem; }
+.level-bars i { display: block; width: 5px; border-radius: 2px; background: #E4E1DF; }
+.level-bars i:nth-child(1) { height: 7px; }
+.level-bars i:nth-child(2) { height: 12px; }
+.level-bars i:nth-child(3) { height: 18px; }
+
+.level-card.is-selected { border-color: var(--orange); background: var(--orange-tint); }
+.level-card.is-selected .level-title { color: var(--orange); }
+.level-card.is-selected[data-level="1"] .level-bars i:nth-child(-n+1),
+.level-card.is-selected[data-level="2"] .level-bars i:nth-child(-n+2),
+.level-card.is-selected[data-level="3"] .level-bars i:nth-child(-n+3) { background: var(--orange); }
+
+/* ================= Goal panel ================= */
+.goal-panel {
+    padding: 1.4rem 1.5rem 1.5rem;
+    border: 1.5px dashed #F2C2B0;
+    border-radius: 16px;
+    background: #FFF9F6;
+}
+.goal-panel[hidden] { display: none; }
+
+.status-pill {
+    align-self: flex-start;
+    display: inline-flex; align-items: center; gap: .55rem;
+    margin-top: .35rem;
+    padding: .45rem .9rem .45rem .5rem;
+    border-radius: 999px;
+    background: #F4EFEC;
+    color: #4A4D58;
+    font-size: .9rem;
+}
+.status-dot {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: inset 0 0 0 5px var(--orange), inset 0 0 0 9px #fff;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 720px) {
+    .level-grid { grid-template-columns: 1fr; }
+    .level-card { flex-direction: row; flex-wrap: wrap; gap: .5rem .8rem; text-align: left; }
+    .level-card .level-bars { margin: 0; }
+    .level-desc { width: 100%; }
+    .goal-panel { padding: 1.1rem; }
+}

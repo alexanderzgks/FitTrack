@@ -1,0 +1,19 @@
+/* Design tokens: colours, radius, shadows. Change them here and every page follows. */
+
+/* ================= Tokens ================= */
+:root {
+    --orange: #EB5A2B;
+    --orange-dark: #D24A1E;
+    --orange-soft: #FDECE5;
+    --orange-tint: #FFF6F2;
+    --bg: #F8F4F1;
+    --surface: #FFFFFF;
+    --text: #1E2130;
+    --muted: #6B6F7B;
+    --placeholder: #A3A6AF;
+    --border: #E2E2E6;
+    --danger: #D93025;
+    --radius: 12px;
+    --radius-lg: 24px;
+    --shadow: 0 20px 50px rgba(30, 33, 48, 0.06);
+}

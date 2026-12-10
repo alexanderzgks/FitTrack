@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome · FitTrack</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body class="home">
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+    <a class="brand" th:href="@{/}">
+        <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M3 10v4M6.5 7.5v9M10 12h4M17.5 7.5v9M21 10v4M10 9v6M14 9v6"/>
+            </svg>
+        </span>
+        <span class="brand-name">FitTrack</span>
+    </a>
+
+    <nav class="topnav">
+        <a class="is-active" th:href="@{/}" aria-current="page">Home</a>
+        <a th:href="@{/training}">Training</a>
+    </nav>
+
+    <div class="topbar-actions">
+        <a class="btn btn-outline" th:href="@{/login}">Log in</a>
+        <a class="btn btn-primary" th:href="@{/register}">Sign up</a>
+    </div>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main class="page page-center">
+    <section class="card card-welcome">
+        <div class="card-head">
+            <span class="badge">Your fitness, your way</span>
+            <h1>Welcome to <span class="accent">FitTrack</span></h1>
+            <p class="subtitle">A place where you can find your personal trainer.</p>
+        </div>
+
+        <div class="welcome-actions">
+            <a class="btn btn-primary btn-lg btn-glow" th:href="@{/register}">Sign up</a>
+            <a class="btn btn-outline btn-lg" th:href="@{/login}">Log in</a>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

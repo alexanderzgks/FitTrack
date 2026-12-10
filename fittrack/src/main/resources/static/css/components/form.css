@@ -1,0 +1,249 @@
+/* ================= Form ================= */
+.section-title { margin: 0 0 1rem; font-size: 1rem; font-weight: 600; padding: 0; }
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem 1.25rem;
+}
+
+.field { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+.field > label { font-size: .875rem; font-weight: 500; }
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="password"] {
+    width: 100%;
+    height: 48px;
+    padding: 0 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+    font: inherit;
+    font-size: .95rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+input::placeholder { color: var(--placeholder); }
+input:focus { border-color: var(--orange); box-shadow: 0 0 0 4px rgba(235, 90, 43, .12); }
+input[type="date"]:invalid { color: var(--placeholder); } /* empty date looks like a placeholder */
+
+/* ================= Number input, textarea ================= */
+input[type="number"], textarea {
+    width: 100%;
+    padding: 0 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+    font: inherit;
+    font-size: .95rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+input[type="number"] { height: 48px; -moz-appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+textarea { padding: .8rem 1rem; resize: vertical; min-height: 96px; }
+textarea::placeholder { color: var(--placeholder); }
+textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 4px rgba(235, 90, 43, .12); }
+textarea.is-invalid, input[type="date"].is-invalid { border-color: var(--danger); }
+
+/* Errors: server-side (is-invalid) + client-side after a submit attempt (was-validated) */
+input.is-invalid,
+.was-validated input:invalid:not([type="radio"]):not([type="checkbox"]) {
+    border-color: var(--danger);
+}
+.field-error { margin: 0; color: var(--danger); font-size: .8rem; }
+.field-error:empty { display: none; }
+.hint { margin: 0; color: var(--muted); font-size: .8rem; }
+
+
+/* Phone with +30 prefix */
+.input-group {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+    transition: border-color .15s, box-shadow .15s;
+}
+.input-group:focus-within { border-color: var(--orange); box-shadow: 0 0 0 4px rgba(235, 90, 43, .12); }
+.input-group.is-invalid,
+.was-validated .input-group:has(input:invalid) { border-color: var(--danger); }
+.input-group input { border: 0; height: 100%; background: transparent; box-shadow: none !important; }
+.input-prefix {
+    display: flex; align-items: center; gap: .45rem;
+    padding: 0 .9rem 0 1rem;
+    border-right: 1px solid var(--border);
+    font-size: .95rem;
+    white-space: nowrap;
+}
+
+/* Greek flag in pure CSS (emoji flags don't render on Windows) */
+.flag-gr {
+    position: relative;
+    width: 20px; height: 14px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(#0D5EAF 0 1.556px, #fff 1.556px 3.111px);
+    overflow: hidden;
+}
+.flag-gr::before {
+    content: "";
+    position: absolute; left: 0; top: 0;
+    width: 7.8px; height: 7.8px;
+    background:
+            linear-gradient(#fff, #fff) center / 100% 1.6px no-repeat,
+            linear-gradient(#fff, #fff) center / 1.6px 100% no-repeat,
+            #0D5EAF;
+}
+
+/* Password with eye button */
+.input-icon { position: relative; }
+.input-icon input { padding-right: 3rem; }
+.icon-btn {
+    position: absolute; right: .5rem; top: 50%;
+    transform: translateY(-50%);
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    border: 0; border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+.icon-btn:hover, .icon-btn.is-active { color: var(--orange); }
+
+.field-narrow { max-width: 260px; }
+.label { font-size: .875rem; font-weight: 500; }
+.req { color: var(--orange); }
+
+/* Errors with a small "!" icon, like the design */
+.field-error:not(:empty) { display: flex; align-items: center; gap: .4rem; }
+.field-error:not(:empty)::before {
+    content: "!";
+    flex: none;
+    width: 14px; height: 14px;
+    display: grid; place-items: center;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    font-size: .6rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* "cm" suffix */
+.input-suffix {
+    padding: 0 1rem 0 .9rem;
+    border-left: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .95rem;
+}
+.input-group.is-invalid { background: #FFF7F6; }
+
+/* ================= Form sections (numbered heading) ================= */
+.section-head { display: flex; align-items: center; gap: .7rem; }
+.section-head .section-title { margin: 0; font-size: 1.1rem; }
+.section-num {
+    width: 26px; height: 26px;
+    display: grid; place-items: center;
+    border-radius: 7px;
+    background: var(--orange-soft);
+    color: var(--orange);
+    font-size: .8rem;
+    font-weight: 700;
+}
+.section-sub { margin: .35rem 0 1.4rem; color: var(--muted); font-size: .9rem; }
+.divider { margin: 2rem 0; border: 0; border-top: 1px solid var(--border); }
+
+/* ================= Checkbox ================= */
+.checkbox {
+    display: flex; align-items: center; gap: .7rem;
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: .9rem;
+    cursor: pointer;
+}
+.checkbox input { position: absolute; opacity: 0; width: 0; height: 0; }
+.checkbox a { font-weight: 600; }
+.checkmark {
+    flex: none;
+    width: 20px; height: 20px;
+    border: 2px solid #C9C9CF;
+    border-radius: 5px;
+    background: #fff;
+    display: grid; place-items: center;
+    transition: background .15s, border-color .15s;
+}
+.checkbox input:checked ~ .checkmark { background: var(--orange); border-color: var(--orange); }
+.checkbox input:checked ~ .checkmark::after {
+    content: "";
+    width: 5px; height: 10px;
+    margin-top: -2px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.checkbox input:focus-visible ~ .checkmark { box-shadow: 0 0 0 4px rgba(235, 90, 43, .2); }
+.was-validated .checkbox input:invalid ~ .checkmark { border-color: var(--danger); }
+
+/* ================= Footer ================= */
+.form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+.muted { margin: 0; color: var(--muted); }
+.link-strong { font-weight: 600; }
+
+/* ================= Toggle switch ================= */
+.switch { margin-left: auto; position: relative; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.switch-track {
+    display: block;
+    width: 48px; height: 26px;
+    border-radius: 999px;
+    background: #D9D6D4;
+    transition: background .2s;
+    position: relative;
+}
+.switch-track::after {
+    content: "";
+    position: absolute; top: 3px; left: 3px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+    transition: transform .2s;
+}
+.switch input:checked + .switch-track { background: var(--orange); }
+.switch input:checked + .switch-track::after { transform: translateX(22px); }
+.switch input:focus-visible + .switch-track { box-shadow: 0 0 0 4px rgba(235, 90, 43, .2); }
+
+/* ================= Responsive ================= */
+@media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    .field-spacer { display: none; }
+    .field-narrow { max-width: none; }
+    .form-footer { flex-direction: column-reverse; align-items: stretch; text-align: center; }
+}
+
+/* ================= Hint + character counter under a field ================= */
+.field-meta { display: flex; justify-content: space-between; gap: 1rem; }
+.counter { color: var(--placeholder); font-size: .8rem; white-space: nowrap; }
+.counter.is-full { color: var(--danger); }
+
+/* ================= Input with an icon on the left ================= */
+.input-icon-left { position: relative; }
+.input-icon-left .input-lead {
+    position: absolute; left: 1rem; top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+}
+.input-icon-left input { padding-left: 2.9rem; }

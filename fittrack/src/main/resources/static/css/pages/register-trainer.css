@@ -1,0 +1,62 @@
+/* Sign up, step 2 for trainers (register-trainer.html). Generic rules are scoped with .page-trainer */
+
+.page-trainer .form { margin-top: 2.25rem; }
+.page-trainer .field + .field,
+.page-trainer .field + .grid { margin-top: 1.25rem; }
+
+/* ================= Specialities ================= */
+.specialities { margin: 0; padding: 0; border: 0; min-width: 0; }
+.specialities legend { padding: 0; }
+.specialities .chip-group { margin-bottom: .9rem; }
+
+/* ================= Years of experience: - [ 6 years ] + ================= */
+.stepper-input {
+    display: flex; align-items: center; gap: .5rem;
+    height: 48px;
+    padding: 0 .4rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+    transition: border-color .15s, box-shadow .15s;
+}
+.stepper-input:focus-within { border-color: var(--orange); box-shadow: 0 0 0 4px rgba(235, 90, 43, .12); }
+.stepper-input.is-invalid { border-color: var(--danger); }
+
+.step-btn {
+    flex: none;
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    border: 0; border-radius: 8px;
+    background: #F1EFEE;
+    color: var(--text);
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+}
+.step-btn:hover { background: var(--orange-soft); color: var(--orange); }
+.step-btn:disabled { opacity: .4; cursor: default; background: #F1EFEE; color: var(--text); }
+
+.stepper-value {
+    flex: 1;
+    display: flex; align-items: baseline; justify-content: center; gap: .3rem;
+    font-weight: 700;
+}
+/* The number input grows with its value so "6 years" stays centered */
+.stepper-input input[type="number"] {
+    width: 3ch;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    font-weight: 700;
+    text-align: right;
+}
+.stepper-unit { font-weight: 700; }
+
+/* ================= Responsive ================= */
+@media (max-width: 720px) {
+    .chip { font-size: .9rem; padding: .5rem 1rem; }
+}

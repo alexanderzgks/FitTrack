@@ -1,0 +1,24 @@
+/*
+ * Entry point: every template links ONLY this file.
+ * Order matters: tokens -> base -> layout -> components -> pages
+ * (later files can override earlier ones).
+ */
+
+/* 1. Foundations */
+@import url("variables.css");
+@import url("reset.css");
+@import url("layout.css");
+
+/* 2. Reusable components */
+@import url("components/button.css");
+@import url("components/badge.css");
+@import url("components/card.css");
+@import url("components/alert.css");
+@import url("components/form.css");
+@import url("components/chip.css");
+
+/* 3. Page-specific styles */
+@import url("pages/welcome.css");
+@import url("pages/registration.css");
+@import url("pages/register-client.css");
+@import url("pages/register-trainer.css");

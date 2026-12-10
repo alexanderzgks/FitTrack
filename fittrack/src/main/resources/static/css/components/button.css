@@ -1,0 +1,23 @@
+/* ================= Buttons ================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    padding: .6rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, transform .05s;
+    text-decoration: none !important;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--orange); color: #fff; }
+.btn-primary:hover { background: var(--orange-dark); }
+.btn-outline { background: #fff; color: var(--text); border-color: var(--border); font-weight: 500; }
+.btn-outline:hover { border-color: #c9c9cf; }
+.btn-lg { padding: .9rem 2.2rem; font-size: 1.05rem; }
+
+.btn-glow { box-shadow: 0 10px 24px rgba(235, 90, 43, .28); }

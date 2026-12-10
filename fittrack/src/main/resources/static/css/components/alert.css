@@ -1,0 +1,33 @@
+/* ================= Alerts ================= */
+/* Error from the server */
+.alert {
+    margin-bottom: 1.5rem;
+    padding: .8rem 1rem;
+    border-radius: var(--radius);
+    background: #FDECEA;
+    color: var(--danger);
+    font-size: .9rem;
+    text-align: center;
+}
+
+/* Success banner */
+.notice-success {
+    display: flex; align-items: center; gap: .9rem;
+    margin-bottom: 1.75rem;
+    padding: .9rem 1.1rem;
+    border: 1px solid #BFE5CC;
+    border-radius: var(--radius);
+    background: #EEF8F1;
+    color: #1E5B36;
+    font-size: .92rem;
+}
+.notice-success p { margin: 0; }
+.notice-success strong { color: #17663A; }
+.notice-icon {
+    flex: none;
+    width: 26px; height: 26px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: #22A05A;
+    color: #fff;
+}

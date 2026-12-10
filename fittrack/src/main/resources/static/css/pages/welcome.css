@@ -1,0 +1,26 @@
+/* Welcome page (welcome.html) */
+
+/* Full-height layout so the card sits in the middle of the screen */
+body.home { min-height: 100vh; display: flex; flex-direction: column; }
+
+.card-welcome {
+    width: 100%;
+    max-width: 560px;
+    padding: 3rem 3rem 3rem;
+}
+.card-welcome h1 { font-size: 2.6rem; }
+.card-welcome .subtitle { font-size: 1.05rem; }
+
+.welcome-actions {
+    display: flex;
+    justify-content: center;
+    gap: .75rem;
+    margin-top: 2rem;
+}
+.welcome-actions .btn-lg { padding: .85rem 1.9rem; font-size: 1rem; }
+
+@media (max-width: 720px) {
+    .card-welcome { padding: 2.25rem 1.25rem; }
+    .card-welcome h1 { font-size: 2rem; }
+    .welcome-actions { flex-direction: column; }
+}

@@ -25,18 +25,10 @@ public class ClientRegistrationController {
         this.clientRegistrationService = clientRegistrationService;
     }
 
-    /** Name + initials for the top bar (the person is not logged in yet, so we read it from the session). */
+    /** Name + initials for the top bar. */
     @ModelAttribute
     public void addPendingPerson(final HttpSession session, final Model model) {
-        final Object name = session.getAttribute(PersonRegistrationController.PENDING_PERSON_NAME);
-        if (name == null) return;
-        final String fullName = name.toString().strip();
-        final StringBuilder initials = new StringBuilder();
-        for (final String part : fullName.split("\\s+")) {
-            if (!part.isEmpty() && initials.length() < 2) initials.append(Character.toUpperCase(part.charAt(0)));
-        }
-        model.addAttribute("personName", fullName);
-        model.addAttribute("personInitials", initials.toString());
+        PendingPersonModel.addTo(session, model);
     }
 
     @GetMapping("/register/client")

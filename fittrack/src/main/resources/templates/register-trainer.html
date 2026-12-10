@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your trainer profile · FitTrack</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script th:src="@{/js/register-trainer.js}" defer></script>
+</head>
+<body class="page-trainer">
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+    <a class="brand" th:href="@{/}">
+        <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M3 10v4M6.5 7.5v9M10 12h4M17.5 7.5v9M21 10v4M10 9v6M14 9v6"/>
+            </svg>
+        </span>
+        <span class="brand-name">FitTrack</span>
+    </a>
+
+    <nav class="topnav">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/training}">Training</a>
+    </nav>
+
+    <div class="topbar-actions user-chip" th:if="${personName != null}">
+        <span class="role-tag">Trainer</span>
+        <span class="user-name" th:text="${personName}">Nikos Papadopoulos</span>
+        <span class="avatar" aria-hidden="true" th:text="${personInitials}">NP</span>
+    </div>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main class="page">
+    <section class="card">
+
+        <!-- Success banner from step 1 -->
+        <div class="notice-success" role="status">
+            <span class="notice-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12.5l4.5 4.5L19 7.5"/>
+                </svg>
+            </span>
+            <p><strong>Your account is ready.</strong> Fill in a few more details to start using FitTrack.</p>
+        </div>
+
+        <div class="card-head">
+            <span class="badge">Complete your profile</span>
+            <h1>Your <span class="accent">trainer profile</span></h1>
+            <p class="subtitle">Clients will see this when they search for a personal trainer.</p>
+        </div>
+
+        <form id="trainer-form" class="form" method="post" novalidate
+              th:action="@{/register/trainer}" th:object="${trainerRegistrationRequest}">
+
+            <!-- Error from the service (e.g. "Trainer profile already exists") -->
+            <div class="alert" role="alert" th:if="${errorMessage != null}" th:text="${errorMessage}"></div>
+
+            <!-- ============ 1. About you ============ -->
+            <div class="section-head">
+                <span class="section-num">1</span>
+                <h2 class="section-title">About you</h2>
+            </div>
+            <p class="section-sub">Fields marked with <span class="req">*</span> are required.</p>
+
+            <!-- Bio -->
+            <div class="field">
+                <label for="bio">Bio <span class="req">*</span></label>
+                <textarea id="bio" th:field="*{bio}" th:errorclass="is-invalid"
+                          rows="4" maxlength="2000" data-counter="bio-count" required
+                          placeholder="Certified personal trainer with a focus on…"></textarea>
+                <div class="field-meta">
+                    <span class="hint">Tell clients about your background and how you train.</span>
+                    <span class="counter" id="bio-count">0 / 2000</span>
+                </div>
+                <p class="field-error" data-error-for="bio"
+                   th:text="${#fields.hasErrors('bio')} ? ${#fields.errors('bio')[0]} : ''"></p>
+            </div>
+
+            <div class="grid">
+                <!-- City -->
+                <div class="field">
+                    <label for="city">City <span class="req">*</span></label>
+                    <div class="input-icon-left">
+                        <svg class="input-lead" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/>
+                            <circle cx="12" cy="9.5" r="2.5"/>
+                        </svg>
+                        <input type="text" id="city" th:field="*{city}" th:errorclass="is-invalid"
+                               maxlength="100" data-counter="city-count" autocomplete="address-level2"
+                               placeholder="e.g. Athens" required>
+                    </div>
+                    <div class="field-meta">
+                        <span></span>
+                        <span class="counter" id="city-count">0 / 100</span>
+                    </div>
+                    <p class="field-error" data-error-for="city"
+                       th:text="${#fields.hasErrors('city')} ? ${#fields.errors('city')[0]} : ''"></p>
+                </div>
+
+                <!-- Years of experience: - / + stepper around a number input -->
+                <div class="field">
+                    <label for="yearsExperience">Years of experience <span class="req">*</span></label>
+                    <div class="stepper-input"
+                         th:classappend="${#fields.hasErrors('yearsExperience')} ? 'is-invalid'">
+                        <button type="button" class="step-btn" data-step="-1" aria-label="Fewer years">−</button>
+                        <span class="stepper-value">
+                            <input type="number" id="yearsExperience" th:field="*{yearsExperience}"
+                                   min="0" max="70" step="1" inputmode="numeric" required>
+                            <span class="stepper-unit" id="years-unit">years</span>
+                        </span>
+                        <button type="button" class="step-btn" data-step="1" aria-label="More years">+</button>
+                    </div>
+                    <p class="hint">0 or more</p>
+                    <p class="field-error" data-error-for="yearsExperience"
+                       th:text="${#fields.hasErrors('yearsExperience')} ? ${#fields.errors('yearsExperience')[0]} : ''"></p>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ============ 2. Specialities ============ -->
+            <fieldset class="specialities">
+                <legend class="section-head">
+                    <span class="section-num">2</span>
+                    <span class="section-title">Specialities</span>
+                    <span class="req">*</span>
+                </legend>
+                <p class="section-sub">Choose at least one. You can change them later from your profile.</p>
+
+                <!-- One chip per value of the Speciality enum -->
+                <div class="chip-group">
+                    <label class="chip" th:each="speciality : ${allSpecialities}">
+                        <input type="checkbox" th:field="*{specialities}" th:value="${speciality}">
+                        <svg class="chip-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12.5l4.5 4.5L19 7.5"/>
+                        </svg>
+                        <span th:text="${speciality.displayName}">Strength training</span>
+                    </label>
+                </div>
+
+                <p class="hint" id="speciality-count" aria-live="polite">0 selected</p>
+                <p class="field-error" data-error-for="specialities"
+                   th:text="${#fields.hasErrors('specialities')} ? ${#fields.errors('specialities')[0]} : ''"></p>
+            </fieldset>
+
+            <!-- Footer -->
+            <div class="form-footer">
+                <p class="muted">You can edit these later from your profile.</p>
+                <button type="submit" class="btn btn-primary btn-lg">Save profile</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>

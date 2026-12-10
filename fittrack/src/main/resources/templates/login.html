@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Log in · FitTrack</title>
-    <link rel="stylesheet" th:href="@{/css/register.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <style>
         .topbar { display: flex; justify-content: space-between; }
         .card { max-width: 460px; }
@@ -17,6 +17,10 @@
         <span th:replace="~{register :: .brand-logo}"></span>
         <span class="brand-name">FitTrack</span>
     </div>
+    <nav class="topnav">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/training}">Training</a>
+    </nav>
     <a class="btn btn-primary" th:href="@{/register}">Sign up</a>
 </header>
 <main class="page">

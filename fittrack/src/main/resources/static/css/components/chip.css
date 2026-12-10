@@ -1,0 +1,25 @@
+/* ================= Chips (multi-select checkboxes) ================= */
+.chip-group { display: flex; flex-wrap: wrap; gap: .7rem .65rem; }
+
+.chip {
+    position: relative;
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .6rem 1.15rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #fff;
+    color: #3A3D48;
+    font-size: .95rem;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color .15s, background .15s, color .15s, box-shadow .15s;
+}
+.chip:hover { border-color: #F0B39E; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip:focus-within { box-shadow: 0 0 0 4px rgba(235, 90, 43, .15); }
+
+.chip-check { display: none; }
+.chip:has(input:checked) { border-color: var(--orange); background: var(--orange-tint); color: var(--orange-dark); }
+.chip:has(input:checked) .chip-check { display: block; }
+
+.is-invalid .chip { border-color: var(--danger); }
